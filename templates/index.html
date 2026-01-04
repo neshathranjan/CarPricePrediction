@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarInsight AI | Premium Price Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="bg-overlay"></div>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <span class="logo-icon">✨</span>
+                <span class="logo-text">CarInsight <span class="accent">AI</span></span>
+            </div>
+            <h1>The Future of <br><span class="highlight">Car Valuation</span></h1>
+            <p>Leverage cutting-edge machine learning to get precise market estimates for your vehicle in seconds.</p>
+        </header>
+
+        <main>
+            <div class="glass-card main-card">
+                <div class="card-header">
+                    <h2>Predict Market Value</h2>
+                    <p>Enter vehicle details below</p>
+                </div>
+
+                <form id="prediction-form">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="company">Manufacturer</label>
+                            <select id="company" name="company" required>
+                                <option value="" disabled selected>Select Company</option>
+                                {% for company in categories.companies %}
+                                <option value="{{ company }}">{{ company }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="name">Model Name</label>
+                            <select id="name" name="name" required disabled>
+                                <option value="" disabled selected>First select manufacturer</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="year">Registration Year</label>
+                            <select id="year" name="year" required>
+                                {% for year in categories.years %}
+                                <option value="{{ year }}">{{ year }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="fuel_type">Fuel Type</label>
+                            <select id="fuel_type" name="fuel_type" required>
+                                <option value="" disabled selected>Select Fuel</option>
+                                {% for fuel in categories.fuel_types %}
+                                <option value="{{ fuel }}">{{ fuel }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="input-group full-width">
+                            <label for="kms_driven">Kilometers Driven</label>
+                            <div class="input-with-icon">
+                                <input type="number" id="kms_driven" name="kms_driven" placeholder="e.g. 25000" min="0"
+                                    required>
+                                <span class="unit">KM</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-premium" id="predict-btn">
+                        <span class="btn-content">Generate Estimate</span>
+                        <div class="loader" id="loader" style="display: none;"></div>
+                    </button>
+                </form>
+
+                <div id="result-container" class="result-wrapper" style="display: none;">
+                    <div class="result-divider"></div>
+                    <div class="result-content">
+                        <h3>Estimated Resale Value</h3>
+                        <div id="prediction-text" class="prediction-value"></div>
+                        <p class="disclaimer">Based on real-time market data analysis.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <p>&copy; 2026 CarInsight AI. All Rights Reserved.</p>
+                <div class="social-links">
+                    <span>Powering smart decisions.</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Data for JS -->
+    <script id="car-data" type="application/json">
+        {{ categories.names | tojson }}
+    </script>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>
