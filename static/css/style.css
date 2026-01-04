@@ -87,6 +87,7 @@ header h1 {
 .highlight {
     background: var(--grad-main);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
@@ -161,6 +162,12 @@ input {
     font-family: inherit;
     transition: all 0.3s ease;
     cursor: pointer;
+}
+
+/* Fix for dropdown items visibility - High Contrast for Readability */
+option {
+    background-color: white !important;
+    color: #020617 !important;
 }
 
 select:disabled {
@@ -252,6 +259,7 @@ input:focus {
     font-weight: 800;
     background: linear-gradient(to right, #818cf8, #c084fc, #38bdf8);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
     margin-bottom: 1rem;
 }
